@@ -20,6 +20,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Generate matching PWA icons
+        run: |
+          python -m pip install cairosvg
+          python - <<'PY'
+          import cairosvg
+          for filename, size in [('icon-192.png', 192), ('icon-512.png', 512), ('icon-maskable-512.png', 512)]:
+              cairosvg.svg2png(url='icon.svg', write_to=filename, output_width=size, output_height=size)
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
