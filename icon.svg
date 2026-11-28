@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vitrola — silhueta de gramofone clássico">
-<rect width="512" height="512" fill="#e7ebe1"/>
+<rect x="8" y="8" width="496" height="496" rx="126" fill="#e7ebe1"/>
 <g transform="translate(256 256) scale(.45) translate(-624 -624)">
 <path d="M527 173C602 170 578 338 515 470C451 603 356 695 311 666C259 635 304 471 369 348C431 231 488 172 527 173Z" fill="#e7bda5"/>
 <path d="M600 290C648 392 731 476 817 535L770 638C646 605 539 608 442 641C534 549 590 407 600 290Z" fill="#bb87a3"/>
