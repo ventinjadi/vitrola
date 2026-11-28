@@ -20,13 +20,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Generate matching PWA icons
+      - name: Match Maré background without resizing original artwork
         run: |
-          python -m pip install cairosvg
+          python -m pip install pillow
           python - <<'PY'
-          import cairosvg
-          for filename, size in [('icon-192.png', 192), ('icon-512.png', 512), ('icon-maskable-512.png', 512)]:
-              cairosvg.svg2png(url='icon.svg', write_to=filename, output_width=size, output_height=size)
+          from PIL import Image, ImageDraw
+          for filename in ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png']:
+              im = Image.open(filename).convert('RGBA')
+              size = im.width
+              # Match the Maré SVG: x=8, y=8, width=496, height=496, rx=126.
+              scale = size * 4 / 512
+              mask = Image.new('L', (size * 4, size * 4), 0)
+              ImageDraw.Draw(mask).rounded_rectangle(
+                  (round(8*scale), round(8*scale), round(504*scale)-1, round(504*scale)-1),
+                  radius=round(126*scale), fill=255)
+              im.putalpha(mask.resize(im.size, Image.Resampling.LANCZOS))
+              im.save(filename)
           PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
