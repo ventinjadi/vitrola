@@ -1,5 +1,5 @@
-const CACHE='vitrola-v26';
-const FILES=['./','./index.html','./manifest.webmanifest','./manifest.webmanifest?v=26','./icon.svg','./icon.svg?v=9','./icon-192.png?v=26','./icon-512.png?v=26','./icon-maskable-512.png?v=26'];
+const CACHE='vitrola-v27';
+const FILES=['./','./index.html','./manifest.webmanifest','./manifest.webmanifest?v=27','./icon.svg','./icon.svg?v=10','./icon-192.png?v=27','./icon-512.png?v=27','./icon-maskable-512.png?v=27'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vitrola-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!u.href.startsWith(self.registration.scope)||u.searchParams.has('code')||u.searchParams.has('error'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./'):Response.error()))))});
