@@ -1,4 +1,4 @@
-const CACHE='vitrola-v30-margem30';
+const CACHE='vitrola-v31-semana';
 const FILES=['./','./index.html','./manifest.webmanifest','./manifest.webmanifest?v=margem30','./icon.svg','./icon.svg?v=margem30','./icon-uniforme-192.png?v=margem30','./icon-uniforme-512.png?v=margem30'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vitrola-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
